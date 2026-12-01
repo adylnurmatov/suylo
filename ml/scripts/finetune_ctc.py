@@ -78,8 +78,8 @@ class Collator:
     def __call__(self, features):
         inputs = [{"input_values": f["input_values"]} for f in features]
         labels = [{"input_ids": f["labels"]} for f in features]
-        batch = self.processor.pad(inputs, padding=True, return_tensors="pt")
-        lab = self.processor.pad(labels=labels, padding=True, return_tensors="pt")
+        batch = self.processor.feature_extractor.pad(inputs, padding=True, return_tensors="pt")
+        lab = self.processor.tokenizer.pad(labels, padding=True, return_tensors="pt")
         batch["labels"] = lab["input_ids"].masked_fill(lab.attention_mask.ne(1), -100)
         return batch
 
@@ -118,7 +118,8 @@ def main() -> None:
         layerdrop=0.05, mask_time_prob=0.05, ignore_mismatched_sizes=bool(args.target_lang), **kw)
     model.freeze_feature_encoder()
     if args.adapter_only:
-        model.init_adapter_layers()
+        if not args.target_lang:  # new language: fresh adapter; otherwise keep the pretrained one (e.g. kir)
+            model.init_adapter_layers()
         for p in model.parameters():
             p.requires_grad = False
         for p in model._get_adapters().values():
@@ -130,8 +131,8 @@ def main() -> None:
 
     def to_features(b):
         a = b["audio"]["array"]
-        b["input_values"] = processor(a, sampling_rate=SR).input_values[0]
-        b["labels"] = processor(text=b["text"]).input_ids
+        b["input_values"] = processor.feature_extractor(a, sampling_rate=SR).input_values[0]
+        b["labels"] = processor.tokenizer(b["text"]).input_ids
         b["seconds"] = len(a) / SR
         return b
 
@@ -142,8 +143,9 @@ def main() -> None:
     def metrics(pred):
         ids = np.argmax(pred.predictions, axis=-1)
         pred.label_ids[pred.label_ids == -100] = processor.tokenizer.pad_token_id
-        hyp = [s.replace(delim, " ").strip() for s in processor.batch_decode(ids)]
-        ref = [s.replace(delim, " ").strip() for s in processor.batch_decode(pred.label_ids, group_tokens=False)]
+        tok = processor.tokenizer
+        hyp = [s.replace(delim, " ").strip() for s in tok.batch_decode(ids)]
+        ref = [s.replace(delim, " ").strip() for s in tok.batch_decode(pred.label_ids, group_tokens=False)]
         return {"cer": cer(hyp, ref)}
 
     targs = TrainingArguments(
@@ -167,6 +169,9 @@ def main() -> None:
         save_file(model._get_adapters(), str(args.out / f"adapter.{args.target_lang}.safetensors"))
     meta = {"base": args.base, "target_lang": args.target_lang, "data": args.data,
             "cer_before": before.get("eval_cer"), "cer_after": after.get("eval_cer")}
+    import shutil
+
+    shutil.rmtree(args.out / "ckpt", ignore_errors=True)  # intermediate checkpoints, ~1–4 GB
     (args.out / "suylo_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(json.dumps(meta, indent=2))
 

@@ -35,6 +35,8 @@
 
 ## 6. Дообучение акустической модели (Colab / Kaggle, GPU T4)
 
+Готовый ноутбук: [`ml/notebooks/finetune_ctc_colab.ipynb`](https://colab.research.google.com/github/adylnurmatov/suylo/blob/main/ml/notebooks/finetune_ctc_colab.ipynb) — открыть в Colab, выбрать T4 GPU, «Выполнить все». Ниже — те же шаги вручную.
+
 ```bash
 git clone <repo> && cd suylo/ml && pip install -e ".[models,train]"
 # 0. Сравнить кандидатов (CER на FLEURS-ky и скорость на CPU)

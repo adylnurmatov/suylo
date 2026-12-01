@@ -39,6 +39,7 @@ def main() -> None:
     ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--manifest", default=None)
     ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--device", default="cpu", help="cpu | cuda")
     ap.add_argument("--out", type=Path, default=Path("reports/asr.json"))
     args = ap.parse_args()
 
@@ -47,7 +48,7 @@ def main() -> None:
     report = {}
     for spec in args.models:
         name, _, lang = spec.partition(":")
-        m = HFCTCModel(name, target_lang=lang or None, num_threads=4)
+        m = HFCTCModel(name, target_lang=lang or None, device=args.device, num_threads=4)
         id2tok = {v: k for k, v in m.vocab.items()}
         errs = chars = 0
         t0 = time.perf_counter()
@@ -58,7 +59,7 @@ def main() -> None:
             errs += edit_distance(h, r)
             chars += len(r)
         dt = time.perf_counter() - t0
-        report[spec] = {"cer": round(errs / max(1, chars), 4), "rtf_cpu": round(dt / audio_s, 3), "n": len(data)}
+        report[spec] = {"cer": round(errs / max(1, chars), 4), f"rtf_{args.device}": round(dt / audio_s, 3), "n": len(data)}
         print(spec, report[spec], flush=True)
         del m
     args.out.parent.mkdir(parents=True, exist_ok=True)
