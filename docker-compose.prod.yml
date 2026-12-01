@@ -1,0 +1,27 @@
+# Production overlay (VPS, HTTPS via Let's Encrypt):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# First certificate: see docs/deploy.md
+services:
+  api:
+    environment:
+      ENVIRONMENT: prod
+      CORS_ORIGINS: https://${SERVER_NAME}
+  web:
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.https.conf:/etc/nginx/templates/default.conf.template:ro
+      - certbot_www:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt:ro
+    command: /bin/sh -c "while :; do sleep 12h; nginx -s reload; done & /docker-entrypoint.sh nginx -g 'daemon off;'"
+  certbot:
+    image: certbot/certbot:v2.11.0
+    volumes:
+      - certbot_www:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
+    entrypoint: /bin/sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"
+
+volumes:
+  certbot_www:
+  letsencrypt:

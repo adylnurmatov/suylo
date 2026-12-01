@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suylo-ml"
+version = "0.1.0"
+description = "Süylö: Kyrgyz pronunciation assessment and grammatical error correction"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+# Real acoustic model / neural GEC. CPU wheels of torch are installed in the Dockerfile.
+models = ["torch>=2.2", "torchaudio>=2.2", "transformers>=4.40", "sentencepiece", "silero-vad>=5.1"]
+train = ["datasets>=2.19,<3", "accelerate>=0.30", "soundfile", "librosa", "safetensors"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["suylo_ml*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

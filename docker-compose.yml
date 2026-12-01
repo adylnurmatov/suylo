@@ -1,0 +1,67 @@
+# One-command start:  docker compose up --build
+# Site: http://localhost  ·  API docs: http://localhost/api/docs
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: suylo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-suylo}
+      POSTGRES_DB: suylo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U suylo"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        WITH_MODELS: ${WITH_MODELS:-1}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://suylo:${POSTGRES_PASSWORD:-suylo}@db:5432/suylo
+      ENVIRONMENT: ${ENVIRONMENT:-dev}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
+      DATA_DIR: /app/data
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+      PRON_BACKEND: ${PRON_BACKEND:-hf}
+      PRON_MODEL_ID: ${PRON_MODEL_ID:-aismlv/wav2vec2-large-xlsr-kyrgyz}
+      PRON_TARGET_LANG: ${PRON_TARGET_LANG:-}
+      CALIBRATION_PATH: /app/models/calibration.json
+      GEC_MODEL_PATH: ${GEC_MODEL_PATH:-}
+      GEC_WORDLIST: ${GEC_WORDLIST:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@suylo.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:5173}
+    volumes:
+      - ./data:/app/data            # audio: data/audio/{attempts,reference}; backed up by scripts/backup.sh
+      - ./models:/app/models        # calibration.json, fine-tuned GEC model
+      - hf_cache:/models            # Hugging Face / torch hub cache
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      start_period: 180s
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    environment:
+      SERVER_NAME: ${SERVER_NAME:-localhost}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  hf_cache:

@@ -1,0 +1,84 @@
+{
+  "_note": "Черновик контента для разработки. Все фразы и задания должны быть проверены носителем/преподавателем (этап 1).",
+  "sets": [
+    {
+      "title": "Звуки ө и ү",
+      "type": "speaking",
+      "level": "A1",
+      "description": "Огублённые передние гласные, которых нет в русском языке",
+      "phrases": [
+        {"text_ky": "Мен үйдө жашайм", "translation_ru": "Я живу дома", "target_sounds": ["ү", "ө"]},
+        {"text_ky": "Бүгүн күн ысык", "translation_ru": "Сегодня жарко", "target_sounds": ["ү", "ы"]},
+        {"text_ky": "Көлдө суу көп", "translation_ru": "В озере много воды", "target_sounds": ["ө"]},
+        {"text_ky": "Үйүбүз чоң", "translation_ru": "Наш дом большой", "target_sounds": ["ү", "ң"]},
+        {"text_ky": "Мен сүт ичем", "translation_ru": "Я пью молоко", "target_sounds": ["ү"]},
+        {"text_ky": "Төрт күн өттү", "translation_ru": "Прошло четыре дня", "target_sounds": ["ө", "ү"]},
+        {"text_ky": "Сөздү туура айт", "translation_ru": "Произнеси слово правильно", "target_sounds": ["ө", "ү"]},
+        {"text_ky": "Бөлмө жарык", "translation_ru": "Комната светлая", "target_sounds": ["ө"]},
+        {"text_ky": "Мен өзүм келдим", "translation_ru": "Я пришёл сам", "target_sounds": ["ө", "ү"]},
+        {"text_ky": "Көчөдө балдар ойноп жатышат", "translation_ru": "На улице играют дети", "target_sounds": ["ө"]}
+      ]
+    },
+    {
+      "title": "Звук ң",
+      "type": "speaking",
+      "level": "A1",
+      "description": "Заднеязычный носовой звук, как англ. -ng",
+      "phrases": [
+        {"text_ky": "Жаңы китеп", "translation_ru": "Новая книга", "target_sounds": ["ң"]},
+        {"text_ky": "Таң атты", "translation_ru": "Рассвело", "target_sounds": ["ң"]},
+        {"text_ky": "Чоң шаар", "translation_ru": "Большой город", "target_sounds": ["ң"]},
+        {"text_ky": "Миң сом", "translation_ru": "Тысяча сомов", "target_sounds": ["ң"]},
+        {"text_ky": "Мен кеңсеге барам", "translation_ru": "Я иду в офис", "target_sounds": ["ң"]},
+        {"text_ky": "Аңгеме жаз", "translation_ru": "Напиши рассказ", "target_sounds": ["ң"]},
+        {"text_ky": "Сиңдим мектепке барат", "translation_ru": "Моя младшая сестра идёт в школу", "target_sounds": ["ң"]}
+      ]
+    },
+    {
+      "title": "Звуки ы, к, г, ж",
+      "type": "speaking",
+      "level": "A2",
+      "description": "Твёрдые гласные и согласные в окружении задних гласных",
+      "phrases": [
+        {"text_ky": "Кыш суук", "translation_ru": "Зима холодная", "target_sounds": ["ы", "к"]},
+        {"text_ky": "Кыз ыр ырдайт", "translation_ru": "Девушка поёт песню", "target_sounds": ["ы"]},
+        {"text_ky": "Жакшы жол", "translation_ru": "Счастливого пути", "target_sounds": ["ж", "ы"]},
+        {"text_ky": "Жолдошум жумушка кетти", "translation_ru": "Мой товарищ ушёл на работу", "target_sounds": ["ж"]},
+        {"text_ky": "Агам жумушта", "translation_ru": "Мой старший брат на работе", "target_sounds": ["г", "ж"]},
+        {"text_ky": "Кыргызстан кооз өлкө", "translation_ru": "Кыргызстан — красивая страна", "target_sounds": ["ы", "ө"]},
+        {"text_ky": "Тоолор бийик", "translation_ru": "Горы высокие", "target_sounds": ["о"]}
+      ]
+    },
+    {
+      "title": "Множественное число и падежи",
+      "type": "writing",
+      "level": "A1",
+      "description": "Сингармонизм в аффиксах, согласный в начале аффикса, выбор падежа",
+      "phrases": [
+        {"prompt": "Переведите: Мои дома большие", "text_ky": "Менин үйлөрүм чоң", "translation_ru": "Мои дома большие", "target_grammar": ["vowel_harmony", "affix_order"]},
+        {"prompt": "Переведите: Я иду в школу", "text_ky": "Мен мектепке барам", "translation_ru": "Я иду в школу", "target_grammar": ["case", "consonant_assimilation"]},
+        {"prompt": "Переведите: Я живу в городе", "text_ky": "Мен шаарда жашайм", "translation_ru": "Я живу в городе", "target_grammar": ["case"]},
+        {"prompt": "Переведите: Книги на столе", "text_ky": "Китептер столдо", "translation_ru": "Книги на столе", "target_grammar": ["consonant_assimilation", "vowel_harmony"]},
+        {"prompt": "Вставьте слово «үй» в дательном падеже: Мен ___ барам", "text_ky": "Мен үйгө барам", "translation_ru": "Я иду домой", "target_grammar": ["vowel_harmony", "case"]},
+        {"prompt": "Переведите: Я пришёл из дома", "text_ky": "Мен үйдөн келдим", "translation_ru": "Я пришёл из дома", "target_grammar": ["case", "vowel_harmony"]},
+        {"prompt": "Поставьте во множественное число: кыз", "text_ky": "кыздар", "translation_ru": "девушки", "target_grammar": ["consonant_assimilation"]},
+        {"prompt": "Поставьте во множественное число: тоо", "text_ky": "тоолор", "translation_ru": "горы", "target_grammar": ["vowel_harmony"]},
+        {"prompt": "Переведите: Я читаю книги", "text_ky": "Мен китептерди окуйм", "translation_ru": "Я читаю книги", "target_grammar": ["consonant_assimilation"]},
+        {"prompt": "Переведите: Дай мне книгу", "text_ky": "Мага китепти бер", "translation_ru": "Дай мне книгу", "target_grammar": ["case"]}
+      ]
+    },
+    {
+      "title": "Особые буквы ө, ү, ң",
+      "type": "writing",
+      "level": "A1",
+      "description": "Правописание слов с буквами, которых нет в русском алфавите",
+      "phrases": [
+        {"prompt": "Переведите: Я пью молоко", "text_ky": "Мен сүт ичем", "translation_ru": "Я пью молоко", "target_grammar": ["orthography"]},
+        {"prompt": "Переведите: Сегодня новый день", "text_ky": "Бүгүн жаңы күн", "translation_ru": "Сегодня новый день", "target_grammar": ["orthography"]},
+        {"prompt": "Переведите: Наш дом большой", "text_ky": "Биздин үйүбүз чоң", "translation_ru": "Наш дом большой", "target_grammar": ["orthography", "vowel_harmony"]},
+        {"prompt": "Переведите: Дети играют на улице", "text_ky": "Балдар көчөдө ойноп жатышат", "translation_ru": "Дети играют на улице", "target_grammar": ["orthography", "vowel_harmony"]},
+        {"prompt": "Переведите: В озере много воды", "text_ky": "Көлдө суу көп", "translation_ru": "В озере много воды", "target_grammar": ["orthography"]}
+      ]
+    }
+  ]
+}

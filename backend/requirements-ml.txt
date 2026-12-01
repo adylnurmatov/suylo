@@ -1,0 +1,4 @@
+# installed after CPU-only torch (see Dockerfile)
+transformers==4.46.3
+sentencepiece==0.2.0
+silero-vad==5.1.2
